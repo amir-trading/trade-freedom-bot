@@ -1,193 +1,476 @@
 {
-  "_rule": "price = (CJ cost + handling) / (1 - 2 * tiktok_fee). Our profit ~= TikTok fee. If on_sale, base = price / (1 - sale_pct).",
-  "handling": 1.5,
-  "tiktok_fee": 0.08,
-  "sale_pct": 0.1,
-  "products": [
-    {
-      "name": "Viking Dragon Scale Ring",
-      "tiktok_id": "1732892431020560896",
-      "on_sale": false,
-      "skus": [
-        "CJLX168326030DW",
-        "CJLX168326025YB",
-        "CJLX168326026ZA",
-        "CJLX168326027AZ",
-        "CJLX168326028BY",
-        "CJLX168326022VE",
-        "CJLX168326017QJ",
-        "CJLX168326018RI",
-        "CJLX168326019SH",
-        "CJLX168326021UF",
-        "CJLX168326006FU",
-        "CJLX168326001AZ",
-        "CJLX168326002BY",
-        "CJLX168326003CX",
-        "CJLX168326004DW",
-        "CJLX168326005EV"
-      ]
-    },
-    {
-      "name": "Tiger Eye Bracelet (men)",
-      "tiktok_id": "1732892435156275712",
-      "on_sale": false,
-      "skus": [
-        "CJSL120868301AZ",
-        "CJSL120868307GT"
-      ]
-    },
-    {
-      "name": "Celtic Tree of Life Ring",
-      "tiktok_id": "1732892415023616512",
-      "on_sale": false,
-      "skus": []
-    },
-    {
-      "name": "Hug Ring (1 ring)",
-      "tiktok_id": "1732888896953553408",
-      "on_sale": true,
-      "skus": [
-        "CJLX111786701AZ",
-        "CJLX111786702BY"
-      ]
-    },
-    {
-      "name": "Cute Cat Ring (single)",
-      "tiktok_id": "1732892353701057024",
-      "on_sale": true,
-      "skus": [
-        "CJLX190271902BY",
-        "CJLX190271901AZ",
-        "CJLX190271904DW",
-        "CJLX190271903CX"
-      ]
-    },
-    {
-      "name": "Cardinal Necklace",
-      "tiktok_id": "1732888924668400128",
-      "on_sale": true,
-      "skus": [
-        "CJLX121458002BY",
-        "CJLX121458003CX",
-        "CJLX121458004DW",
-        "CJLX121458001AZ"
-      ]
-    }
-  ],
-  "skip_pids": [
-    "1480471335133122560",
-    "1457902304601706496",
-    "1496063290185486336",
-    "D60CB67B-7276-4DC4-98A1-2B0445EFC1C8",
-    "56C3E40B-6858-4EDC-B68E-72AB8BB4A626",
-    "C35F3B20-2EB3-4C3C-9442-F3B2D1EAAE3A",
-    "2410070511391608200",
-    "1D688C6A-4EAD-478D-9E04-5988E2423E7B",
-    "1423120152576266240",
-    "1452171609489149952",
-    "1557983501100789760",
-    "D42DE0EA-3C00-45E6-AB4D-2EFC4051D1F5",
-    "1441959545097293824",
-    "D316EB55-0D64-47F7-8F8D-4FE1510CA828",
-    "1425403003501940736",
-    "1452170136944513024",
-    "CD4929F6-CB9C-4DE5-A2F8-9F178345941A",
-    "1446709425602695168",
-    "1DE47053-AA21-4057-A630-32A3B993F3D7",
-    "2406240920331628600",
-    "2406240714201626300",
-    "1371814529566117888",
-    "2406280703011629400",
-    "1777954191080693760",
-    "1400628986131910656",
-    "2407020628281610700",
-    "2502190553041626100",
-    "1358C92C-53BF-423B-B0BE-72DA75841A45",
-    "2411210639551604000",
-    "2406260316251614600",
-    "1390602720775376896",
-    "1430081570374553600",
-    "1734404595364925440",
-    "1922956354408022017",
-    "1732279865241509888",
-    "2406290400301615500",
-    "2407300902181621800",
-    "2406260824061628600"
-  ],
-  "skip_names": [
-    "hug ring",
-    "cat ring",
-    "cardinal",
-    "initial letter",
-    "initial ring",
-    "viking",
-    "celtic",
-    "tiger eye",
-    "plush doll",
-    "tissue box",
-    "crystal pyramid",
-    "yarn storage",
-    "zircon stud",
-    "frosted stud",
-    "teardrop zircon",
-    "pearl stud",
-    "hip hop stud",
-    "u shaped",
-    "tennis",
-    "bodhi",
-    "mother of pearl",
-    "water wave",
-    "infinity love",
-    "chalcedony",
-    "skull eagle",
-    "gold bead necklace",
-    "cuban",
-    "stackable ring",
-    "wood grain arrow",
-    "square crystal zircon",
-    "lava stone",
-    "heart rhinestone jewelry set",
-    "flower bracelet",
-    "prayer",
-    "wolf head",
-    "moonstone",
-    "heart cross",
-    "turquoise",
-    "spear",
-    "crown ring",
-    "tree of life pendant",
-    "galaxy rose",
-    "four leaf clover",
-    "butterfly ear",
-    "moon map",
-    "heart arrow",
-    "snowy",
-    "owl",
-    "cross footprint",
-    "diamond cross",
-    "magnetic bracelet",
-    "red rope",
-    "geometric",
-    "malachite",
-    "virgin mary",
-    "roman numeral",
-    "lapis",
-    "hummingbird",
-    "natural stone",
-    "love vows",
-    "ear clip",
-    "letter pendant",
-    "wishing stone",
-    "double ring",
-    "constellation",
-    "sweater ring",
-    "wrist keychain",
-    "yellow crystal",
-    "eight-pointed",
-    "rose ring",
-    "9-piece",
-    "cherry crystal",
-    "animal",
-    "transparent geometric"
-  ]
+ "_rule": "price = (CJ cost + handling) / (1 - 2 * tiktok_fee). Our profit ~= TikTok fee. If on_sale, base = price / (1 - sale_pct).",
+ "handling": 1.5,
+ "tiktok_fee": 0.08,
+ "sale_pct": 0.1,
+ "products": [
+  {
+   "name": "Viking Dragon Scale Ring",
+   "tiktok_id": "1732892431020560896",
+   "on_sale": false,
+   "skus": [
+    "CJLX168326030DW",
+    "CJLX168326025YB",
+    "CJLX168326026ZA",
+    "CJLX168326027AZ",
+    "CJLX168326028BY",
+    "CJLX168326022VE",
+    "CJLX168326017QJ",
+    "CJLX168326018RI",
+    "CJLX168326019SH",
+    "CJLX168326021UF",
+    "CJLX168326006FU",
+    "CJLX168326001AZ",
+    "CJLX168326002BY",
+    "CJLX168326003CX",
+    "CJLX168326004DW",
+    "CJLX168326005EV"
+   ]
+  },
+  {
+   "name": "Tiger Eye Bracelet (men)",
+   "tiktok_id": "1732892435156275712",
+   "on_sale": false,
+   "skus": [
+    "CJSL120868301AZ",
+    "CJSL120868307GT"
+   ]
+  },
+  {
+   "name": "Celtic Tree of Life Ring",
+   "tiktok_id": "1732892415023616512",
+   "on_sale": false,
+   "skus": []
+  },
+  {
+   "name": "Hug Ring (1 ring)",
+   "tiktok_id": "1732888896953553408",
+   "on_sale": true,
+   "skus": [
+    "CJLX111786701AZ",
+    "CJLX111786702BY"
+   ]
+  },
+  {
+   "name": "Cute Cat Ring (single)",
+   "tiktok_id": "1732892353701057024",
+   "on_sale": true,
+   "skus": [
+    "CJLX190271902BY",
+    "CJLX190271901AZ",
+    "CJLX190271904DW",
+    "CJLX190271903CX"
+   ]
+  },
+  {
+   "name": "Cardinal Necklace",
+   "tiktok_id": "1732888924668400128",
+   "on_sale": true,
+   "skus": [
+    "CJLX121458002BY",
+    "CJLX121458003CX",
+    "CJLX121458004DW",
+    "CJLX121458001AZ"
+   ]
+  },
+  {
+   "name": "Rotating Rose Gift Box",
+   "tiktok_id": "",
+   "cj_pid": "1650749894501605376",
+   "on_sale": false,
+   "skus": [
+    "CJJT174385301AZ",
+    "CJJT174385302BY"
+   ]
+  },
+  {
+   "name": "Glow Heart Necklace",
+   "tiktok_id": "",
+   "cj_pid": "27200308-CD10-44DA-ACCA-9F568EAD5636",
+   "on_sale": false,
+   "skus": [
+    "CJZBLXDZ00003-Love light blue",
+    "CJZBLXDZ00003-Love green",
+    "CJZBLXDZ00003-Love blue"
+   ]
+  },
+  {
+   "name": "Black Onyx Bracelet",
+   "tiktok_id": "",
+   "cj_pid": "F95AE429-B0BE-498E-BD96-FF6F00358BDB",
+   "on_sale": false,
+   "skus": [
+    "CJZBLXSL02964-8mm"
+   ]
+  },
+  {
+   "name": "Double Cross Ring",
+   "tiktok_id": "",
+   "cj_pid": "1410494560672550912",
+   "on_sale": false,
+   "skus": [
+    "CJLX119831401AZ",
+    "CJLX119831410JQ"
+   ]
+  },
+  {
+   "name": "Leather Wrap Bracelet",
+   "tiktok_id": "",
+   "cj_pid": "38B3190F-CE2A-43F8-8B68-70B534703819",
+   "on_sale": false,
+   "skus": [
+    "CJZBLXSL00669-8",
+    "CJZBLXSL00669-12"
+   ]
+  },
+  {
+   "name": "Star Cross Pendant",
+   "tiktok_id": "",
+   "cj_pid": "1430089933552488448",
+   "on_sale": false,
+   "skus": [
+    "CJDZ126225901AZ"
+   ]
+  },
+  {
+   "name": "Christmas Rolling Pin",
+   "tiktok_id": "",
+   "cj_pid": "91180E1E-EC8A-41C5-9904-44DF1C8B1753",
+   "on_sale": false,
+   "skus": [
+    "CJJJCFCF00272-Reindeer 35cm"
+   ]
+  },
+  {
+   "name": "Chakra Bracelet",
+   "tiktok_id": "",
+   "cj_pid": "B2A24E6C-0A0F-424B-8F37-35A65667F1C6",
+   "on_sale": false,
+   "skus": [
+    "CJZBLXSL01116-Seven chakras"
+   ]
+  },
+  {
+   "name": "Heart of Faith Necklace",
+   "tiktok_id": "",
+   "cj_pid": "1395691634896801792",
+   "on_sale": false,
+   "skus": [
+    "CJLX113868201AZ"
+   ]
+  },
+  {
+   "name": "Moon Hex Pendant",
+   "tiktok_id": "",
+   "cj_pid": "1369580615514591232",
+   "on_sale": false,
+   "skus": [
+    "CJLX103733908HS",
+    "CJLX103733910JQ",
+    "CJLX103733911KP",
+    "CJLX103733914NM",
+    "CJLX103733915OL"
+   ]
+  },
+  {
+   "name": "Bohemian Earrings",
+   "tiktok_id": "",
+   "cj_pid": "095F94B5-0D07-4B05-AAC2-AD3A03E1E188",
+   "on_sale": false,
+   "skus": [
+    "CJZBLXLX05838-A"
+   ]
+  },
+  {
+   "name": "Kabbalah Tree Necklace",
+   "tiktok_id": "",
+   "cj_pid": "B90B5473-0DA2-4344-ACE6-23AC5040B6D8",
+   "on_sale": false,
+   "skus": [
+    "CJZBLXLX06494-Green-Rope"
+   ]
+  },
+  {
+   "name": "Simple Cross Necklace",
+   "tiktok_id": "",
+   "cj_pid": "1420634879032430592",
+   "on_sale": false,
+   "skus": [
+    "CJLX123172801AZ",
+    "CJLX123172802BY"
+   ]
+  },
+  {
+   "name": "Evil Eye Ring",
+   "tiktok_id": "",
+   "cj_pid": "1445589054614802432",
+   "on_sale": false,
+   "skus": [
+    "CJLX130988301AZ"
+   ]
+  },
+  {
+   "name": "Flag Cross Necklace",
+   "tiktok_id": "",
+   "cj_pid": "BB597BEE-489A-4C6B-8E46-D9ACC501E79F",
+   "on_sale": false,
+   "skus": [
+    "CJZBLXLX06495-Silver-Pendant+chain"
+   ]
+  },
+  {
+   "name": "Lion Bracelet",
+   "tiktok_id": "",
+   "cj_pid": "59001164-F4A3-410F-BB65-BF5E125872E0",
+   "on_sale": false,
+   "skus": [
+    "CJZBLXSL00030-Silver"
+   ]
+  },
+  {
+   "name": "Long Cross Earrings",
+   "tiktok_id": "",
+   "cj_pid": "1425406949347954688",
+   "on_sale": false,
+   "skus": [
+    "CJJT124826401AZ"
+   ]
+  },
+  {
+   "name": "Cross Bracelet",
+   "tiktok_id": "",
+   "cj_pid": "4823C6E9-E430-4C9A-98C4-46FDDD5AC601",
+   "on_sale": false,
+   "skus": [
+    "CJZBLXSL01507-Gold no tail chain"
+   ]
+  },
+  {
+   "name": "Trident Necklace",
+   "tiktok_id": "",
+   "cj_pid": "7405A9B0-E378-46FE-9A50-BC94B6F3BD14",
+   "on_sale": false,
+   "skus": [
+    "CJZBLXLX10468-Gold"
+   ]
+  },
+  {
+   "name": "Crystal Moon Pendant",
+   "tiktok_id": "",
+   "cj_pid": "71E03CB1-CEDB-4A2E-A3C3-068677861128",
+   "on_sale": false,
+   "skus": [
+    "CJZBLXLX18907-Black rope"
+   ]
+  },
+  {
+   "name": "Couple Heart Necklaces",
+   "tiktok_id": "",
+   "cj_pid": "1424908652753588224",
+   "on_sale": false,
+   "skus": [
+    "CJLX124571104DW"
+   ]
+  },
+  {
+   "name": "Rose Gold Zircon Bracelet",
+   "tiktok_id": "",
+   "cj_pid": "976291A3-52B7-48FD-ADF9-19DC0B5D9E45",
+   "on_sale": false,
+   "skus": [
+    "CJZBLXSL05781-Rose Gold"
+   ]
+  },
+  {
+   "name": "Amethyst Chip Bracelet",
+   "tiktok_id": "",
+   "cj_pid": "1405075602544922624",
+   "on_sale": false,
+   "skus": [
+    "CJSL117677303CX"
+   ]
+  },
+  {
+   "name": "Butterfly Ring",
+   "tiktok_id": "",
+   "cj_pid": "D06E2EC7-8728-4DB4-B47F-EE398ECA5C3B",
+   "on_sale": false,
+   "skus": [
+    "CJZBLXLX03790-Silver"
+   ]
+  },
+  {
+   "name": "Shell Pearl Necklace",
+   "tiktok_id": "",
+   "cj_pid": "2503170323101603500",
+   "on_sale": false,
+   "skus": [
+    "CJLX232939001AZ"
+   ]
+  },
+  {
+   "name": "Marble Ring",
+   "tiktok_id": "",
+   "cj_pid": "41073474-92F1-4335-AB2D-F8B317BA6F78",
+   "on_sale": false,
+   "skus": [
+    "CJZBLXLX11276-Cream color"
+   ]
+  },
+  {
+   "name": "Apatite Bracelet",
+   "tiktok_id": "",
+   "cj_pid": "BC8227D1-728A-4E41-ABD6-CE9A06F20230",
+   "on_sale": false,
+   "skus": [
+    "CJZBLXSL01320-8mm"
+   ]
+  }
+ ],
+ "skip_pids": [
+  "1480471335133122560",
+  "1457902304601706496",
+  "1496063290185486336",
+  "D60CB67B-7276-4DC4-98A1-2B0445EFC1C8",
+  "56C3E40B-6858-4EDC-B68E-72AB8BB4A626",
+  "C35F3B20-2EB3-4C3C-9442-F3B2D1EAAE3A",
+  "2410070511391608200",
+  "1D688C6A-4EAD-478D-9E04-5988E2423E7B",
+  "1423120152576266240",
+  "1452171609489149952",
+  "1557983501100789760",
+  "D42DE0EA-3C00-45E6-AB4D-2EFC4051D1F5",
+  "1441959545097293824",
+  "D316EB55-0D64-47F7-8F8D-4FE1510CA828",
+  "1425403003501940736",
+  "1452170136944513024",
+  "CD4929F6-CB9C-4DE5-A2F8-9F178345941A",
+  "1446709425602695168",
+  "1DE47053-AA21-4057-A630-32A3B993F3D7",
+  "2406240920331628600",
+  "2406240714201626300",
+  "1371814529566117888",
+  "2406280703011629400",
+  "1777954191080693760",
+  "1400628986131910656",
+  "2407020628281610700",
+  "2502190553041626100",
+  "1358C92C-53BF-423B-B0BE-72DA75841A45",
+  "2411210639551604000",
+  "2406260316251614600",
+  "1390602720775376896",
+  "1430081570374553600",
+  "1734404595364925440",
+  "1922956354408022017",
+  "1732279865241509888",
+  "2406290400301615500",
+  "2407300902181621800",
+  "2406260824061628600",
+  "1650749894501605376",
+  "1770035341261541376",
+  "27200308-CD10-44DA-ACCA-9F568EAD5636",
+  "F95AE429-B0BE-498E-BD96-FF6F00358BDB",
+  "1410494560672550912",
+  "38B3190F-CE2A-43F8-8B68-70B534703819",
+  "65F486B2-1201-4E91-B189-9CA1B4EA2107",
+  "1430089933552488448",
+  "91180E1E-EC8A-41C5-9904-44DF1C8B1753",
+  "B2A24E6C-0A0F-424B-8F37-35A65667F1C6",
+  "1395691634896801792",
+  "1369580615514591232",
+  "095F94B5-0D07-4B05-AAC2-AD3A03E1E188",
+  "B90B5473-0DA2-4344-ACE6-23AC5040B6D8",
+  "1420634879032430592",
+  "1445589054614802432",
+  "BB597BEE-489A-4C6B-8E46-D9ACC501E79F",
+  "59001164-F4A3-410F-BB65-BF5E125872E0",
+  "1425406949347954688",
+  "4823C6E9-E430-4C9A-98C4-46FDDD5AC601",
+  "7405A9B0-E378-46FE-9A50-BC94B6F3BD14",
+  "71E03CB1-CEDB-4A2E-A3C3-068677861128",
+  "1424908652753588224",
+  "976291A3-52B7-48FD-ADF9-19DC0B5D9E45",
+  "1405075602544922624",
+  "D06E2EC7-8728-4DB4-B47F-EE398ECA5C3B",
+  "1625062352477499392",
+  "2503170323101603500",
+  "41073474-92F1-4335-AB2D-F8B317BA6F78",
+  "BC8227D1-728A-4E41-ABD6-CE9A06F20230"
+ ],
+ "skip_names": [
+  "hug ring",
+  "cat ring",
+  "cardinal",
+  "initial letter",
+  "initial ring",
+  "viking",
+  "celtic",
+  "tiger eye",
+  "plush doll",
+  "tissue box",
+  "crystal pyramid",
+  "yarn storage",
+  "zircon stud",
+  "frosted stud",
+  "teardrop zircon",
+  "pearl stud",
+  "hip hop stud",
+  "u shaped",
+  "tennis",
+  "bodhi",
+  "mother of pearl",
+  "water wave",
+  "infinity love",
+  "chalcedony",
+  "skull eagle",
+  "gold bead necklace",
+  "cuban",
+  "stackable ring",
+  "wood grain arrow",
+  "square crystal zircon",
+  "lava stone",
+  "heart rhinestone jewelry set",
+  "flower bracelet",
+  "prayer",
+  "wolf head",
+  "moonstone",
+  "heart cross",
+  "turquoise",
+  "spear",
+  "crown ring",
+  "tree of life pendant",
+  "galaxy rose",
+  "four leaf clover",
+  "butterfly ear",
+  "moon map",
+  "heart arrow",
+  "snowy",
+  "owl",
+  "cross footprint",
+  "diamond cross",
+  "magnetic bracelet",
+  "red rope",
+  "geometric",
+  "malachite",
+  "virgin mary",
+  "roman numeral",
+  "lapis",
+  "hummingbird",
+  "natural stone",
+  "love vows",
+  "ear clip",
+  "letter pendant",
+  "wishing stone",
+  "double ring",
+  "constellation",
+  "sweater ring",
+  "wrist keychain",
+  "yellow crystal",
+  "eight-pointed",
+  "rose ring",
+  "9-piece",
+  "cherry crystal",
+  "animal",
+  "transparent geometric"
+ ]
 }
