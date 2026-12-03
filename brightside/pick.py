@@ -1,9 +1,13 @@
-"""Brightside Haul product picker.
+"""Brightside Haul product picker (v2 — real US stock only).
 
-Searches CJ's US warehouse for cheap, well-stocked gift/jewelry items that
-other sellers already list a lot (proof of demand), skips anything we already
-sell or that looks risky, and writes the best ones to data/candidates.md
-with our TikTok price from the same formula the price watcher uses.
+1. Searches CJ (US warehouse filter) for cheap gift/jewelry items.
+2. For each candidate, reads REAL per-option stock in the US warehouse
+   (productDetail/query -> variantInventory -> countryCode US -> cjInventory)
+   and the per-option cost (product/query -> variants).
+3. Keeps only products with at least MIN_OPTIONS options that have
+   >= MIN_OPTION_STOCK real US units. Lists only those in-stock options.
+4. Skips anything we already sell / already tried (products.json skip_pids).
+Writes data/candidates.md + data/candidates.json.
 """
 import json
 import os
@@ -14,25 +18,31 @@ import urllib.parse
 from watch import API, HERE, http, cj_token, target_price
 
 KEYWORDS = ["necklace", "bracelet", "ring", "earrings", "anklet", "pendant",
-            "jewelry set", "keychain", "hair clip", "christmas gift", "gift for her",
-            "gift for him", "charm", "brooch", "cuff"]
+            "jewelry set", "christmas gift", "gift for her", "gift for him", "charm"]
 BAD = re.compile(r"disney|marvel|pokemon|hello kitty|sanrio|barbie|lego|harry potter|"
                  r"star wars|nfl|nba|nike|adidas|chanel|gucci|louis|cartier|tiffany|pandora|"
                  r"sexy|adult|erotic|lingerie|knife|gun|weapon|tactical|pepper|taser|"
                  r"medical|vape|cigarette|baby|infant|kids|children|toddler|teether|"
-                 r"tattoo|replica|magnetic therapy|weight loss|battery", re.I)
+                 r"tattoo|replica|magnetic therapy|weight loss|battery|healing|reiki|"
+                 r"anti.?emf|radiation|therapy|detox|hair removal|shaver|trimmer|"
+                 r"dredg|drain|oil|serum|nail|eyebrow|cleaner", re.I)
 MAX_COST = 6.0
-MIN_STOCK = 200
-WANT = int(os.environ.get("PICK_COUNT", "58"))
+MIN_OPTION_STOCK = 20
+MIN_OPTIONS = 1
+WANT = int(os.environ.get("PICK_COUNT", "30"))
+
+
+def get(path, params, token):
+    q = urllib.parse.urlencode(params)
+    res = http("GET", f"{API}/{path}?{q}", headers={"CJ-Access-Token": token})
+    time.sleep(1.2)
+    return res
 
 
 def search(token, kw, page):
-    q = urllib.parse.urlencode({
+    res = get("product/listV2", {
         "keyWord": kw, "page": page, "size": 100, "countryCode": "US",
-        "startWarehouseInventory": MIN_STOCK, "endSellPrice": MAX_COST,
-        "orderBy": 1, "sort": "desc", "features": "enable_category"})
-    res = http("GET", f"{API}/product/listV2?{q}", headers={"CJ-Access-Token": token})
-    time.sleep(1.2)
+        "endSellPrice": MAX_COST, "orderBy": 1, "sort": "desc"}, token)
     data = res.get("data") or {}
     items = data.get("content") or data.get("productList") or data.get("list") or []
     if items and isinstance(items[0], dict) and "productList" in items[0]:
@@ -40,17 +50,29 @@ def search(token, kw, page):
     return items
 
 
-def first_price(s):
-    nums = [float(x) for x in re.findall(r"\d+(?:\.\d+)?", str(s))]
-    return max(nums) if nums else None
+def us_stock_by_vid(token, pid):
+    res = http("POST", f"{API}/product/productDetail/query", {"id": pid},
+               headers={"CJ-Access-Token": token})
+    time.sleep(1.2)
+    out = {}
+    for v in ((res.get("data") or {}).get("variantInventory") or []):
+        us = [i for i in (v.get("inventory") or []) if i.get("countryCode") == "US"]
+        out[v.get("vid")] = sum(int(i.get("cjInventory") or 0) for i in us)
+    return out
+
+
+def variants(token, pid):
+    res = get("product/query", {"pid": pid, "countryCode": "US"}, token)
+    d = res.get("data") or {}
+    return d.get("productNameEn", ""), d.get("variants") or []
 
 
 def main():
     cfg = json.load(open(os.path.join(HERE, "products.json")))
-    ours = [p["name"].lower() for p in cfg["products"]] + [
-        n.lower() for n in cfg.get("other_live_names", [])]
+    skip = set(cfg.get("skip_pids", []))
+    skip_names = [n.lower() for n in cfg.get("skip_names", [])]
     token = cj_token(os.environ["CJ_API_KEY"])
-    seen, picks = set(), []
+    seen, cands = set(), []
     for kw in KEYWORDS:
         for page in (1, 2):
             items = search(token, kw, page)
@@ -59,33 +81,41 @@ def main():
             for it in items:
                 pid = str(it.get("id") or it.get("pid"))
                 name = it.get("nameEn") or it.get("productNameEn") or ""
-                cost = first_price(it.get("sellPrice"))
-                stock = int(it.get("warehouseInventoryNum") or 0)
-                listed = int(it.get("listedNum") or 0)
-                if not pid or pid in seen or cost is None or cost > MAX_COST:
+                if not pid or pid in seen or pid in skip or BAD.search(name) or any(n in name.lower() for n in skip_names):
                     continue
                 seen.add(pid)
-                if BAD.search(name) or stock < MIN_STOCK:
-                    continue
-                if any(w for w in ours if w[:18] and w[:18] in name.lower()):
-                    continue
-                picks.append({"pid": pid, "name": name, "cost": cost, "stock": stock,
-                              "listed": listed, "kw": kw,
-                              "price": target_price(cost, cfg, False),
-                              "img": it.get("bigImage") or it.get("productImage") or ""})
-    # demand first (how many sellers list it), then stock
-    picks.sort(key=lambda p: (p["listed"], p["stock"]), reverse=True)
-    top = picks[:WANT]
+                cands.append({"pid": pid, "name": name, "listed": int(it.get("listedNum") or 0), "kw": kw})
+    cands.sort(key=lambda c: c["listed"], reverse=True)
+
+    picks = []
+    for c in cands[:WANT * 4]:
+        if len(picks) >= WANT:
+            break
+        stock = us_stock_by_vid(token, c["pid"])
+        good = {vid: n for vid, n in stock.items() if n >= MIN_OPTION_STOCK}
+        if len(good) < MIN_OPTIONS:
+            continue
+        _, vs = variants(token, c["pid"])
+        opts = []
+        for v in vs:
+            if v.get("vid") in good:
+                cost = float(v.get("variantSellPrice") or 0)
+                if 0 < cost <= MAX_COST:
+                    opts.append({"sku": v.get("variantSku"), "vid": v.get("vid"), "cost": cost,
+                                 "us_stock": good[v["vid"]],
+                                 "price": target_price(cost, cfg, False)})
+        if opts:
+            c["options"] = opts
+            picks.append(c)
+
     out = os.path.join(HERE, "data", "candidates.md")
-    os.makedirs(os.path.dirname(out), exist_ok=True)
     with open(out, "w") as f:
-        f.write(f"# Candidates ({len(top)} of {len(picks)} found)\n\n")
-        f.write("| # | CJ id | Name | CJ cost | TikTok price | US stock | Listed by | Search |\n")
-        f.write("|---|---|---|---|---|---|---|---|\n")
-        for i, p in enumerate(top, 1):
-            f.write(f"| {i} | {p['pid']} | {p['name'][:70]} | ${p['cost']:.2f} | ${p['price']:.2f} "
-                    f"| {p['stock']} | {p['listed']} | {p['kw']} |\n")
-    json.dump(top, open(os.path.join(HERE, "data", "candidates.json"), "w"), indent=1)
+        f.write(f"# Candidates with REAL US stock ({len(picks)})\n\n")
+        f.write("| # | CJ id | Name | In-stock options (sku: cost -> price, US units) | Listed by |\n|---|---|---|---|---|\n")
+        for i, p in enumerate(picks, 1):
+            o = "; ".join(f"{x['sku']}: ${x['cost']:.2f}->${x['price']:.2f} ({x['us_stock']})" for x in p["options"][:6])
+            f.write(f"| {i} | {p['pid']} | {p['name'][:60]} | {o} | {p['listed']} |\n")
+    json.dump(picks, open(os.path.join(HERE, "data", "candidates.json"), "w"), indent=1)
     print(open(out).read())
 
 
