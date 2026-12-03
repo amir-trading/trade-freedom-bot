@@ -39,3 +39,6 @@ Cardinal Necklace
   CJLX121458003CX: cost $1.38 -> TikTok price $3.81
   CJLX121458004DW: cost $1.38 -> TikTok price $3.81
   CJLX121458001AZ: cost $1.38 -> TikTok price $3.81
+
+## 2026-12-03
+Brightside: daily check 2026-12-03 — no CJ price changes (28 options checked).
