@@ -1,0 +1,44 @@
+{
+  "_rule": "price = (CJ cost + handling) / (1 - 2 * tiktok_fee). Our profit ~= TikTok fee. If on_sale, base = price / (1 - sale_pct).",
+  "handling": 1.50,
+  "tiktok_fee": 0.08,
+  "sale_pct": 0.10,
+  "products": [
+    {
+      "name": "Viking Dragon Scale Ring",
+      "tiktok_id": "1732892431020560896",
+      "on_sale": false,
+      "skus": ["CJLX168326030DW", "CJLX168326025YB", "CJLX168326026ZA", "CJLX168326027AZ", "CJLX168326028BY", "CJLX168326022VE", "CJLX168326017QJ", "CJLX168326018RI", "CJLX168326019SH", "CJLX168326021UF", "CJLX168326006FU", "CJLX168326001AZ", "CJLX168326002BY", "CJLX168326003CX", "CJLX168326004DW", "CJLX168326005EV"]
+    },
+    {
+      "name": "Tiger Eye Bracelet (men)",
+      "tiktok_id": "1732892435156275712",
+      "on_sale": false,
+      "skus": ["CJSL120868301AZ", "CJSL120868307GT"]
+    },
+    {
+      "name": "Celtic Tree of Life Ring",
+      "tiktok_id": "1732892415023616512",
+      "on_sale": false,
+      "skus": []
+    },
+    {
+      "name": "Hug Ring (1 ring)",
+      "tiktok_id": "1732888896953553408",
+      "on_sale": true,
+      "skus": ["CJLX111786701AZ", "CJLX111786702BY"]
+    },
+    {
+      "name": "Cute Cat Ring (single)",
+      "tiktok_id": "1732892353701057024",
+      "on_sale": true,
+      "skus": ["CJLX190271902BY", "CJLX190271901AZ", "CJLX190271904DW", "CJLX190271903CX"]
+    },
+    {
+      "name": "Cardinal Necklace",
+      "tiktok_id": "1732888924668400128",
+      "on_sale": true,
+      "skus": ["CJLX121458002BY", "CJLX121458003CX", "CJLX121458004DW", "CJLX121458001AZ"]
+    }
+  ]
+}
