@@ -1,0 +1,41 @@
+
+## 2026-12-03
+Brightside: price watcher is ON. Today's CJ costs and our prices:
+
+Viking Dragon Scale Ring
+  CJLX168326030DW: cost $0.72 -> TikTok price $2.64
+  CJLX168326025YB: cost $0.72 -> TikTok price $2.64
+  CJLX168326026ZA: cost $0.72 -> TikTok price $2.64
+  CJLX168326027AZ: cost $0.72 -> TikTok price $2.64
+  CJLX168326028BY: cost $0.72 -> TikTok price $2.64
+  CJLX168326022VE: cost $0.72 -> TikTok price $2.64
+  CJLX168326017QJ: cost $0.72 -> TikTok price $2.64
+  CJLX168326018RI: cost $0.72 -> TikTok price $2.64
+  CJLX168326019SH: cost $0.72 -> TikTok price $2.64
+  CJLX168326021UF: cost $0.72 -> TikTok price $2.64
+  CJLX168326006FU: cost $0.72 -> TikTok price $2.64
+  CJLX168326001AZ: cost $0.72 -> TikTok price $2.64
+  CJLX168326002BY: cost $0.72 -> TikTok price $2.64
+  CJLX168326003CX: cost $0.72 -> TikTok price $2.64
+  CJLX168326004DW: cost $0.72 -> TikTok price $2.64
+  CJLX168326005EV: cost $0.72 -> TikTok price $2.64
+
+Tiger Eye Bracelet (men)
+  CJSL120868301AZ: cost $1.54 -> TikTok price $3.62
+  CJSL120868307GT: cost $1.54 -> TikTok price $3.62
+
+Hug Ring (1 ring)
+  CJLX111786701AZ: cost $0.33 -> TikTok price $2.42
+  CJLX111786702BY: cost $0.33 -> TikTok price $2.42
+
+Cute Cat Ring (single)
+  CJLX190271902BY: cost $0.45 -> TikTok price $2.58
+  CJLX190271901AZ: cost $0.45 -> TikTok price $2.58
+  CJLX190271904DW: cost $0.45 -> TikTok price $2.58
+  CJLX190271903CX: cost $0.45 -> TikTok price $2.58
+
+Cardinal Necklace
+  CJLX121458002BY: cost $1.38 -> TikTok price $3.81
+  CJLX121458003CX: cost $1.38 -> TikTok price $3.81
+  CJLX121458004DW: cost $1.38 -> TikTok price $3.81
+  CJLX121458001AZ: cost $1.38 -> TikTok price $3.81
