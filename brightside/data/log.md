@@ -42,3 +42,6 @@ Cardinal Necklace
 
 ## 2026-12-03
 Brightside: daily check 2026-12-03 — no CJ price changes (28 options checked).
+
+## 2026-12-04
+Brightside: daily check 2026-12-04 — no CJ price changes (65 options checked).
