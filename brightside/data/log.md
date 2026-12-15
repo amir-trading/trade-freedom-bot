@@ -72,3 +72,9 @@ Brightside: daily check 2026-12-13 — no CJ price changes (65 options checked).
 
 ## 2026-12-14
 Brightside: daily check 2026-12-14 — no CJ price changes (65 options checked).
+
+## 2026-12-15
+Brightside: daily check 2026-12-15 — no CJ price changes (65 options checked).
+
+Could not read:
+- Moon Hex Pendant CJLX103733911KP: Variant has been removed from shelves, vid: 1509431894847533057
