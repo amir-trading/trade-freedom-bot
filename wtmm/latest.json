@@ -1,0 +1,551 @@
+{
+ "metadata": "Spy Brain: Alpaca prices",
+ "date": "2026-12-31",
+ "last_updated": "2026-12-31 17:57:08 US/Eastern",
+ "top_gainers": [
+  {
+   "ticker": "WNW",
+   "name": "Meiwu Technology Company Limited Ordinary Shares",
+   "price": "5.25",
+   "change_amount": "4.64",
+   "change_percentage": "763.3448%",
+   "volume": "81954977",
+   "checked": false
+  },
+  {
+   "ticker": "JEM",
+   "name": "707 Cayman Holdings Limited Class A Ordinary Shares",
+   "price": "5.83",
+   "change_amount": "2.47",
+   "change_percentage": "73.5119%",
+   "volume": "18479346",
+   "checked": false
+  },
+  {
+   "ticker": "DFLI",
+   "name": "Dragonfly Energy Holdings Corp. Common Stock (NV)",
+   "price": "5.15",
+   "change_amount": "1.15",
+   "change_percentage": "28.7500%",
+   "volume": "34165719",
+   "checked": false
+  },
+  {
+   "ticker": "FCX",
+   "name": "Freeport-McMoran Inc.",
+   "price": "56.30",
+   "change_amount": "6.27",
+   "change_percentage": "12.5325%",
+   "volume": "42182944",
+   "checked": false
+  },
+  {
+   "ticker": "CDE",
+   "name": "Coeur Mining, Inc.",
+   "price": "11.57",
+   "change_amount": "0.37",
+   "change_percentage": "3.3036%",
+   "volume": "28370734",
+   "checked": false
+  },
+  {
+   "ticker": "HL",
+   "name": "Hecla Mining Company",
+   "price": "11.35",
+   "change_amount": "0.32",
+   "change_percentage": "2.9012%",
+   "volume": "31766810",
+   "checked": false
+  },
+  {
+   "ticker": "MSTR",
+   "name": "Strategy Inc Common Stock Class A",
+   "price": "64.10",
+   "change_amount": "1.68",
+   "change_percentage": "2.6914%",
+   "volume": "38813978",
+   "checked": false
+  },
+  {
+   "ticker": "RBRK",
+   "name": "Rubrik, Inc.",
+   "price": "167.97",
+   "change_amount": "3.35",
+   "change_percentage": "2.0350%",
+   "volume": "7588069",
+   "checked": false
+  },
+  {
+   "ticker": "AA",
+   "name": "Alcoa Corporation",
+   "price": "35.08",
+   "change_amount": "0.68",
+   "change_percentage": "1.9767%",
+   "volume": "6384466",
+   "checked": false
+  },
+  {
+   "ticker": "SNOW",
+   "name": "Snowflake Inc.",
+   "price": "312.80",
+   "change_amount": "5.91",
+   "change_percentage": "1.9258%",
+   "volume": "4012812",
+   "checked": false
+  },
+  {
+   "ticker": "CVX",
+   "name": "Chevron Corporation",
+   "price": "215.87",
+   "change_amount": "2.75",
+   "change_percentage": "1.2904%",
+   "volume": "12625675",
+   "checked": false
+  },
+  {
+   "ticker": "BMNR",
+   "name": "BitMine Immersion Technologies, Inc.",
+   "price": "12.71",
+   "change_amount": "0.16",
+   "change_percentage": "1.2749%",
+   "volume": "38100662",
+   "checked": false
+  },
+  {
+   "ticker": "COIN",
+   "name": "Coinbase Global, Inc. Class A Common Stock",
+   "price": "94.46",
+   "change_amount": "1.16",
+   "change_percentage": "1.2433%",
+   "volume": "7398038",
+   "checked": false
+  },
+  {
+   "ticker": "XOM",
+   "name": "ExxonMobil Holdings Corporation",
+   "price": "163.73",
+   "change_amount": "1.92",
+   "change_percentage": "1.1866%",
+   "volume": "22159124",
+   "checked": false
+  },
+  {
+   "ticker": "CRCL",
+   "name": "Circle Internet Group, Inc.",
+   "price": "43.89",
+   "change_amount": "0.51",
+   "change_percentage": "1.1757%",
+   "volume": "7975211",
+   "checked": false
+  },
+  {
+   "ticker": "NEM",
+   "name": "Newmont Corporation",
+   "price": "105.95",
+   "change_amount": "1.18",
+   "change_percentage": "1.1263%",
+   "volume": "3396349",
+   "checked": false
+  },
+  {
+   "ticker": "SPCX",
+   "name": "Space Exploration Technologies Corp. Class A Common Stock",
+   "price": "152.34",
+   "change_amount": "1.34",
+   "change_percentage": "0.8874%",
+   "volume": "55447149",
+   "checked": false
+  },
+  {
+   "ticker": "LULU",
+   "name": "lululemon athletica inc. Common Stock",
+   "price": "98.66",
+   "change_amount": "0.80",
+   "change_percentage": "0.8175%",
+   "volume": "2571129",
+   "checked": false
+  },
+  {
+   "ticker": "NOW",
+   "name": "SERVICENOW, INC.",
+   "price": "81.63",
+   "change_amount": "0.61",
+   "change_percentage": "0.7529%",
+   "volume": "16227857",
+   "checked": false
+  },
+  {
+   "ticker": "BABA",
+   "name": "Alibaba Group Holding Limited American Depositary Shares, each represents eight Ordinary Shares",
+   "price": "82.19",
+   "change_amount": "0.61",
+   "change_percentage": "0.7477%",
+   "volume": "7889203",
+   "checked": false
+  }
+ ],
+ "top_losers": [
+  {
+   "ticker": "ANT",
+   "name": "Anthropic, PBC Class A Common Stock",
+   "price": "144.70",
+   "change_amount": "-8.67",
+   "change_percentage": "-5.6530%",
+   "volume": "107230450",
+   "checked": false
+  },
+  {
+   "ticker": "RGTI",
+   "name": "Rigetti Computing, Inc. Common Stock",
+   "price": "9.90",
+   "change_amount": "-0.57",
+   "change_percentage": "-5.4441%",
+   "volume": "17015080",
+   "checked": false
+  },
+  {
+   "ticker": "IONQ",
+   "name": "IonQ, Inc.",
+   "price": "32.49",
+   "change_amount": "-1.43",
+   "change_percentage": "-4.2158%",
+   "volume": "104507450",
+   "checked": false
+  },
+  {
+   "ticker": "UAL",
+   "name": "United Airlines Holdings, Inc. Common Stock",
+   "price": "105.31",
+   "change_amount": "-4.63",
+   "change_percentage": "-4.2114%",
+   "volume": "3515180",
+   "checked": false
+  },
+  {
+   "ticker": "CRWV",
+   "name": "CoreWeave, Inc. Class A Common Stock",
+   "price": "51.57",
+   "change_amount": "-2.25",
+   "change_percentage": "-4.1806%",
+   "volume": "26054478",
+   "checked": false
+  },
+  {
+   "ticker": "SNAP",
+   "name": "Snap Inc.",
+   "price": "5.66",
+   "change_amount": "-0.24",
+   "change_percentage": "-4.0678%",
+   "volume": "33044238",
+   "checked": false
+  },
+  {
+   "ticker": "CARR",
+   "name": "Carrier Global Corporation",
+   "price": "47.41",
+   "change_amount": "-1.99",
+   "change_percentage": "-4.0283%",
+   "volume": "9822210",
+   "checked": false
+  },
+  {
+   "ticker": "CCL",
+   "name": "Carnival Corporation Ltd.",
+   "price": "29.02",
+   "change_amount": "-1.21",
+   "change_percentage": "-4.0026%",
+   "volume": "16038314",
+   "checked": false
+  },
+  {
+   "ticker": "LUV",
+   "name": "Southwest Airlines Co.",
+   "price": "42.09",
+   "change_amount": "-1.67",
+   "change_percentage": "-3.8163%",
+   "volume": "4992788",
+   "checked": false
+  },
+  {
+   "ticker": "AAL",
+   "name": "American Airlines Group Inc. Common Stock",
+   "price": "11.91",
+   "change_amount": "-0.46",
+   "change_percentage": "-3.7187%",
+   "volume": "42443075",
+   "checked": false
+  },
+  {
+   "ticker": "CLF",
+   "name": "Cleveland-Cliffs Inc.",
+   "price": "13.21",
+   "change_amount": "-0.45",
+   "change_percentage": "-3.2943%",
+   "volume": "14269257",
+   "checked": false
+  },
+  {
+   "ticker": "DAL",
+   "name": "Delta Air Lines, Inc.",
+   "price": "81.71",
+   "change_amount": "-2.76",
+   "change_percentage": "-3.2674%",
+   "volume": "6614881",
+   "checked": false
+  },
+  {
+   "ticker": "RCL",
+   "name": "Royal Caribbean Group",
+   "price": "297.06",
+   "change_amount": "-9.83",
+   "change_percentage": "-3.2031%",
+   "volume": "1188127",
+   "checked": false
+  },
+  {
+   "ticker": "IREN",
+   "name": "IREN Limited Ordinary Shares",
+   "price": "12.63",
+   "change_amount": "-0.41",
+   "change_percentage": "-3.1442%",
+   "volume": "57453773",
+   "checked": false
+  },
+  {
+   "ticker": "GE",
+   "name": "GE Aerospace",
+   "price": "340.96",
+   "change_amount": "-10.47",
+   "change_percentage": "-2.9793%",
+   "volume": "3677525",
+   "checked": false
+  },
+  {
+   "ticker": "CIFR",
+   "name": "Cipher Digital Inc. Common Stock",
+   "price": "6.22",
+   "change_amount": "-0.19",
+   "change_percentage": "-2.9641%",
+   "volume": "34582638",
+   "checked": false
+  },
+  {
+   "ticker": "RKLB",
+   "name": "Rocket Lab Corporation Common Stock",
+   "price": "51.95",
+   "change_amount": "-1.51",
+   "change_percentage": "-2.8245%",
+   "volume": "12680821",
+   "checked": false
+  },
+  {
+   "ticker": "USAR",
+   "name": "USA Rare Earth, Inc. Class A Common Stock",
+   "price": "6.45",
+   "change_amount": "-0.18",
+   "change_percentage": "-2.7149%",
+   "volume": "51791235",
+   "checked": false
+  },
+  {
+   "ticker": "VST",
+   "name": "Vistra Corp.",
+   "price": "138.68",
+   "change_amount": "-3.80",
+   "change_percentage": "-2.6670%",
+   "volume": "3197508",
+   "checked": false
+  },
+  {
+   "ticker": "MU",
+   "name": "Micron Technology, Inc. Common Stock",
+   "price": "680.03",
+   "change_amount": "-18.19",
+   "change_percentage": "-2.6052%",
+   "volume": "26352428",
+   "checked": false
+  }
+ ],
+ "most_actively_traded": [
+  {
+   "ticker": "NVDA",
+   "name": "NVIDIA Corporation Common Stock",
+   "price": "134.85",
+   "change_amount": "-1.82",
+   "change_percentage": "-1.3317%",
+   "volume": "138491911",
+   "checked": false
+  },
+  {
+   "ticker": "MU",
+   "name": "Micron Technology, Inc. Common Stock",
+   "price": "680.03",
+   "change_amount": "-18.19",
+   "change_percentage": "-2.6052%",
+   "volume": "26352428",
+   "checked": false
+  },
+  {
+   "ticker": "ANT",
+   "name": "Anthropic, PBC Class A Common Stock",
+   "price": "144.70",
+   "change_amount": "-8.67",
+   "change_percentage": "-5.6530%",
+   "volume": "107230450",
+   "checked": false
+  },
+  {
+   "ticker": "META",
+   "name": "Meta Platforms, Inc. Class A Common Stock",
+   "price": "703.13",
+   "change_amount": "-2.06",
+   "change_percentage": "-0.2921%",
+   "volume": "13902462",
+   "checked": false
+  },
+  {
+   "ticker": "TSLA",
+   "name": "Tesla, Inc. Common Stock",
+   "price": "389.99",
+   "change_amount": "2.45",
+   "change_percentage": "0.6322%",
+   "volume": "24136589",
+   "checked": false
+  },
+  {
+   "ticker": "AAPL",
+   "name": "Apple Inc. Common Stock",
+   "price": "337.33",
+   "change_amount": "-2.65",
+   "change_percentage": "-0.7795%",
+   "volume": "26282210",
+   "checked": false
+  },
+  {
+   "ticker": "SPCX",
+   "name": "Space Exploration Technologies Corp. Class A Common Stock",
+   "price": "152.34",
+   "change_amount": "1.34",
+   "change_percentage": "0.8874%",
+   "volume": "55447149",
+   "checked": false
+  },
+  {
+   "ticker": "AMD",
+   "name": "Advanced Micro Devices, Inc. Common Stock",
+   "price": "466.37",
+   "change_amount": "-6.68",
+   "change_percentage": "-1.4121%",
+   "volume": "15731840",
+   "checked": false
+  },
+  {
+   "ticker": "AMZN",
+   "name": "Amazon.com, Inc. Common Stock",
+   "price": "270.02",
+   "change_amount": "-1.82",
+   "change_percentage": "-0.6695%",
+   "volume": "24783437",
+   "checked": false
+  },
+  {
+   "ticker": "MSFT",
+   "name": "Microsoft Corporation Common Stock",
+   "price": "457.31",
+   "change_amount": "-4.86",
+   "change_percentage": "-1.0516%",
+   "volume": "14468941",
+   "checked": false
+  },
+  {
+   "ticker": "GOOGL",
+   "name": "Alphabet Inc. Class A Common Stock",
+   "price": "281.25",
+   "change_amount": "-0.80",
+   "change_percentage": "-0.2836%",
+   "volume": "20784778",
+   "checked": false
+  },
+  {
+   "ticker": "SNDK",
+   "name": "Sandisk Corporation Common Stock",
+   "price": "83.77",
+   "change_amount": "-1.78",
+   "change_percentage": "-2.0807%",
+   "volume": "68191767",
+   "checked": false
+  },
+  {
+   "ticker": "AVGO",
+   "name": "Broadcom Inc. Common Stock",
+   "price": "386.85",
+   "change_amount": "-6.84",
+   "change_percentage": "-1.7374%",
+   "volume": "14138310",
+   "checked": false
+  },
+  {
+   "ticker": "GOOG",
+   "name": "Alphabet Inc. Class C Capital Stock",
+   "price": "277.68",
+   "change_amount": "-0.71",
+   "change_percentage": "-0.2550%",
+   "volume": "14964865",
+   "checked": false
+  },
+  {
+   "ticker": "XOM",
+   "name": "ExxonMobil Holdings Corporation",
+   "price": "163.73",
+   "change_amount": "1.92",
+   "change_percentage": "1.1866%",
+   "volume": "22159124",
+   "checked": false
+  },
+  {
+   "ticker": "IONQ",
+   "name": "IonQ, Inc.",
+   "price": "32.49",
+   "change_amount": "-1.43",
+   "change_percentage": "-4.2158%",
+   "volume": "104507450",
+   "checked": false
+  },
+  {
+   "ticker": "INTC",
+   "name": "Intel Corporation Common Stock",
+   "price": "55.52",
+   "change_amount": "-1.05",
+   "change_percentage": "-1.8561%",
+   "volume": "57012086",
+   "checked": false
+  },
+  {
+   "ticker": "PLTR",
+   "name": "Palantir Technologies Inc. Class A Common Stock",
+   "price": "210.54",
+   "change_amount": "-2.38",
+   "change_percentage": "-1.1178%",
+   "volume": "15010578",
+   "checked": false
+  },
+  {
+   "ticker": "CSCO",
+   "name": "Cisco Systems, Inc. Common Stock (DE)",
+   "price": "134.31",
+   "change_amount": "-3.07",
+   "change_percentage": "-2.2347%",
+   "volume": "23150901",
+   "checked": false
+  },
+  {
+   "ticker": "V",
+   "name": "VISA Inc.",
+   "price": "434.24",
+   "change_amount": "-8.87",
+   "change_percentage": "-2.0018%",
+   "volume": "7158286",
+   "checked": false
+  }
+ ]
+}
