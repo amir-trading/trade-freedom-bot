@@ -55,7 +55,7 @@ def chunks(a, n):
     return [a[i:i + n] for i in range(0, len(a), n)]
 
 
-def pick(rows, names, today, schwab, movers):
+def pick(rows, names, today, schwab):
     """Turn raw snapshots into clean rows. Anything doubtful is dropped, not guessed."""
     out, dropped = [], {}
 
@@ -82,7 +82,7 @@ def pick(rows, names, today, schwab, movers):
         if check is not None:
             if abs(check - pct) > 1.0:
                 drop(sym, "sources disagree"); continue
-        elif abs(pct) > 35 and abs((movers.get(sym) if movers.get(sym) is not None else 1e9) - pct) > 5:
+        elif abs(pct) > 35:
             drop(sym, "big move not confirmed"); continue      # often a stock split
         out.append({"ticker": sym.replace(".", "-"), "name": name, "price": f"{price:.2f}",
                     "change_amount": f"{chg:.2f}", "change_percentage": f"{pct:.4f}%",
@@ -145,7 +145,7 @@ def main():
     for c in chunks(symbols, 100):
         rows.update(get(DATA + "/stocks/snapshots", symbols=",".join(c), feed="delayed_sip"))
     schwab = schwab_changes(symbols)
-    good, dropped = pick(rows, names, today, schwab, movers)
+    good, dropped = pick(rows, names, today, schwab)
     print({k: len(v) for k, v in dropped.items()}, "| kept", len(good), "| schwab confirmed", len(schwab))
     if dropped.get("sources disagree"):
         print("sources disagree:", dropped["sources disagree"])
@@ -155,7 +155,9 @@ def main():
     up = sorted((r for r in good if r["_p"] >= 0.5), key=lambda r: -r["_p"])[:20]
     down = sorted((r for r in good if r["_p"] <= -0.5), key=lambda r: r["_p"])[:20]
     active = sorted(good, key=lambda r: -r["_d"])[:20]
-    data = {"metadata": "Spy Brain: Alpaca prices" + (", confirmed with Schwab" if schwab else ""),
+    left = schwab_data.days_left()
+    why = "ok" if schwab else ("not set up" if left is None else "login expired" if left <= 0 else "no answer")
+    data = {"schwab": why, "metadata": "Spy Brain: Alpaca prices" + (", confirmed with Schwab" if schwab else ""),
             "date": today.isoformat(),
             "last_updated": datetime.now(NY).strftime("%Y-%m-%d %H:%M:%S US/Eastern"),
             "top_gainers": clean(up), "top_losers": clean(down), "most_actively_traded": clean(active)}
