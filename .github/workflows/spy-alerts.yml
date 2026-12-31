@@ -1,49 +1,123 @@
 name: SPY alerts
 
-# GitHub cron is in UTC. Each job is listed twice (winter EST + summer EDT);
-# the script exits unless it lands in its New York time window.
+# GitHub starts scheduled jobs late (1 to 16 hours in Dec 2026). So the day is asked for
+# many times from 9:07 PM ET on, and the first start that lands between 2:25 AM and the
+# open waits for 7:55 AM ET, then runs the whole day as one chain:
+#   wait -> morning -> afternoon + safety close -> log (status/<date>.json)
 on:
   schedule:
-    - cron: "20 12 * * 1-5"   # morning (8:20 ET in summer)
-    - cron: "20 13 * * 1-5"   # morning (8:20 ET in winter)
-    - cron: "5 16 * * 1-5"    # afternoon (12:05 ET in summer)
-    - cron: "5 17 * * 1-5"    # afternoon (12:05 ET in winter)
-    - cron: "20 19 * * 1-5"   # safety close (3:20 ET in summer)
-    - cron: "20 20 * * 1-5"   # safety close (3:20 ET in winter)
+    - cron: "7,37 2-13 * * 1-5"
   workflow_dispatch:
     inputs:
       mode:
-        description: "test / morning / afternoon / safety / report"
+        description: "day / test / morning / afternoon / safety / report / log"
         default: "test"
 
+permissions:
+  contents: write
+
+# One chain at a time. Extra starts queue behind it and exit once the day is over.
+concurrency:
+  group: spy-${{ (github.event_name == 'schedule' || inputs.mode == 'day') && 'day' || github.run_id }}
+  cancel-in-progress: false
+
+env:
+  TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+  TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+  ALPACA_KEY_ID: ${{ secrets.ALPACA_KEY_ID }}
+  ALPACA_SECRET_KEY: ${{ secrets.ALPACA_SECRET_KEY }}
+  FRED_API_KEY: ${{ secrets.FRED_API_KEY }}
+  ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+  SCHWAB_APP_KEY: ${{ secrets.SCHWAB_APP_KEY }}
+  SCHWAB_APP_SECRET: ${{ secrets.SCHWAB_APP_SECRET }}
+  SCHWAB_TOKEN: ${{ secrets.SCHWAB_TOKEN }}
+
 jobs:
-  run:
+  manual:
+    if: github.event_name == 'workflow_dispatch' && inputs.mode != 'day'
     runs-on: ubuntu-latest
     timeout-minutes: 340
-    concurrency:
-      group: spy-${{ (github.event.schedule == '20 19 * * 1-5' || github.event.schedule == '20 20 * * 1-5') && 'safety' || github.event.schedule == '5 16 * * 1-5' && 'pm' || github.event.schedule == '5 17 * * 1-5' && 'pm' || 'am' }}
-      cancel-in-progress: false
-    env:
-      TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
-      TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
-      ALPACA_KEY_ID: ${{ secrets.ALPACA_KEY_ID }}
-      ALPACA_SECRET_KEY: ${{ secrets.ALPACA_SECRET_KEY }}
-      FRED_API_KEY: ${{ secrets.FRED_API_KEY }}
-      ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }} 
-      SCHWAB_APP_KEY: ${{ secrets.SCHWAB_APP_KEY }}
-      SCHWAB_APP_SECRET: ${{ secrets.SCHWAB_APP_SECRET }}
-      SCHWAB_TOKEN: ${{ secrets.SCHWAB_TOKEN }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
-        with:
-          python-version: "3.12"
+        with: { python-version: "3.12" }
       - run: pip install -r requirements.txt
-      - name: Pick mode
-        id: m
+      - run: python -u spy_live_agent.py "$MODE"
+        env:
+          MODE: ${{ inputs.mode }}
+
+  wait:
+    if: github.event_name == 'schedule' || inputs.mode == 'day'
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    outputs:
+      go: ${{ steps.w.outputs.go }}
+      started: ${{ steps.w.outputs.started }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -r requirements.txt
+      - id: w
+        run: python -u spy_live_agent.py wait
+
+  morning:
+    needs: wait
+    if: needs.wait.outputs.go == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -r requirements.txt
+      - run: python -u spy_live_agent.py morning
+
+  afternoon:
+    needs: [wait, morning]
+    if: ${{ !cancelled() && needs.wait.outputs.go == 'true' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -r requirements.txt
+      - run: python -u spy_live_agent.py afternoon
+
+  safety:
+    needs: [wait, morning]
+    if: ${{ !cancelled() && needs.wait.outputs.go == 'true' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -r requirements.txt
+      - run: python -u spy_live_agent.py safety
+
+  log:
+    needs: [wait, morning, afternoon, safety]
+    if: ${{ !cancelled() && needs.wait.outputs.go == 'true' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: main }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -r requirements.txt
+      - run: python -u spy_live_agent.py log
+        env:
+          RUN_STARTED: ${{ needs.wait.outputs.started }}
+          MORNING_RESULT: ${{ needs.morning.result }}
+          AFTERNOON_RESULT: ${{ needs.afternoon.result }}
+          SAFETY_RESULT: ${{ needs.safety.result }}
+      - name: Save the day
         run: |
-          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then echo "mode=${{ inputs.mode }}" >> $GITHUB_OUTPUT;
-          elif [[ "${{ github.event.schedule }}" == "20 19 * * 1-5" || "${{ github.event.schedule }}" == "20 20 * * 1-5" ]]; then echo "mode=safety" >> $GITHUB_OUTPUT;
-          elif [[ "${{ github.event.schedule }}" == 5\ 1* ]]; then echo "mode=afternoon" >> $GITHUB_OUTPUT;
-          else echo "mode=morning" >> $GITHUB_OUTPUT; fi
-      - run: python -u spy_live_agent.py ${{ steps.m.outputs.mode }}
+          git config user.name "spy-brain-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add status
+          git commit -m "SPY day log $(TZ=America/New_York date +%F)" || exit 0
+          for i in 1 2 3; do git pull --rebase origin main && git push origin HEAD:main && exit 0; sleep 10; done; exit 1

@@ -55,6 +55,7 @@ Keys come from environment variables (GitHub Secrets):
   ANTHROPIC_API_KEY (optional - adds Claude's short read to the 9:00 brief)
 """
 import math
+import json
 import os
 import re
 import sys
@@ -94,8 +95,10 @@ HDR = {"APCA-API-KEY-ID": AK, "APCA-API-SECRET-KEY": AS}
 
 MEGA_CAPS = ["AAPL", "MSFT", "NVDA", "AMZN", "GOOGL", "META", "TSLA",
              "AVGO", "AMD", "QCOM", "ARM"]
-# FOMC decision days (2:00 PM ET). Add 2027 dates from federalreserve.gov
-FOMC = {"2026-12-09"}
+# FOMC decision days (2:00 PM ET). From federalreserve.gov.
+# TODO before Nov 2027: add the last 2027 meeting and the 2028 dates.
+FOMC = {"2026-12-09", "2027-01-27", "2027-03-17", "2027-04-28", "2027-06-09",
+        "2027-07-28", "2027-09-15", "2027-10-27"}
 
 HANDOFF = (12, 30)          # morning job covers bars ending <= 12:30
 STRONG_OPEN = 0.5           # % move by 10:00 for a direction call
@@ -364,7 +367,7 @@ def earnings(d, prev_session):
 # ---------------- paper trading (Alpaca PAPER account, fake money) ----------------
 PAPER = "https://paper-api.alpaca.markets/v2"
 PAPER_TRADE = os.getenv("PAPER_TRADE", "1") == "1"
-TEST_START = "2026-11-23"   # v3 test (strong-open SPY + brakes) starts here - 20 trading days
+TEST_START = "2027-01-04"   # v3 test restarted here (Nov 23 test was void: GitHub started jobs hours late)
                             # v2 result Nov 6-18: -$1,631.44 (46 trades, 48% wins)
 
 # ---- v3 brakes (Nov 18 audit) ----
@@ -1181,6 +1184,63 @@ def run_bars(day, start_alert_after, stop_after, live=True):
         sleep_until(min(nxt, stop_after + timedelta(seconds=25)))
 
 
+# ---------------- timing + daily log (Dec 31 2026) ----------------
+EARLIEST_WAIT = (2, 25)     # a GitHub job may run 6 h max; from here it can safely wait until 7:55
+
+
+def gh_output(**kw):
+    path = os.getenv("GITHUB_OUTPUT")
+    if path:
+        with open(path, "a") as f:
+            for k, v in kw.items():
+                f.write(f"{k}={v}\n")
+    print("output:", kw)
+
+
+def wait_for_morning():
+    """GitHub starts scheduled jobs hours late, so several starts are requested overnight.
+    The first one that lands waits here until 7:55 ET; `go` tells the trading jobs to run."""
+    n = now_ny()
+    d = n.date()
+    hrs = market_hours(d)
+    if not hrs:
+        print("Market closed today."); gh_output(go="false"); return
+    if n < at(d, *EARLIEST_WAIT):
+        print("Too early to wait inside one job - a later start will take today."); gh_output(go="false"); return
+    if n >= hrs[1] - timedelta(minutes=10):
+        print("Market day is over."); gh_output(go="false"); return
+    sleep_until(at(d, 7, 55))
+    gh_output(go="true", started=n.strftime("%H:%M"))
+
+
+def write_log():
+    """status/<date>.json - what really happened today. Read by the daily check."""
+    n = now_ny()
+    d = n.date()
+    a = paper("GET", "/account") or {}
+    trades = trade_log(at(date.fromisoformat(TEST_START), 0, 0))
+
+    def row(t):
+        return {"sym": t["sym"], "qty": t["qty"], "entry": t["entry"], "exit": t["exit"],
+                "entry_time": t["entry_time"].isoformat(),
+                "exit_time": t["exit_time"].isoformat() if t["exit_time"] else None,
+                "how": t["how"], "pnl": round(t["pnl"], 2) if t["exit"] is not None else None}
+    rows = [row(t) for t in trades]
+    out = {"date": str(d), "written": n.isoformat(timespec="seconds"),
+           "run_started_et": os.getenv("RUN_STARTED", ""),
+           "morning_job": os.getenv("MORNING_RESULT", ""),
+           "afternoon_job": os.getenv("AFTERNOON_RESULT", ""),
+           "safety_job": os.getenv("SAFETY_RESULT", ""),
+           "equity": float(a.get("equity") or 0), "cash": float(a.get("cash") or 0),
+           "open_positions": [p["symbol"] for p in (paper("GET", "/positions") or [])],
+           "today": [r for r in rows if r["entry_time"][:10] == str(d)],
+           "test_start": TEST_START, "test_trades": rows}
+    os.makedirs("status", exist_ok=True)
+    with open(f"status/{d}.json", "w") as f:
+        json.dump(out, f, indent=1)
+    print(json.dumps(out, indent=1))
+
+
 def main():
     global DRY
     mode = sys.argv[1] if len(sys.argv) > 1 else "morning"
@@ -1221,6 +1281,13 @@ def main():
             send(text[i:i + 3500])
         return
 
+    if mode == "wait":
+        wait_for_morning()
+        return
+    if mode == "log":
+        write_log()
+        return
+
     if mode == "replay":
         DRY = True
         d = date.fromisoformat(sys.argv[2])
@@ -1255,6 +1322,9 @@ def main():
         day.premarket_brief()
         run_bars(day, at(d, 9, 0), stop)
     elif mode == "afternoon":
+        if at(d, 11, 30) < start < at(d, 11, 55):   # chained job may land in this small gap
+            sleep_until(at(d, 11, 55))
+            start = now_ny()
         if not (at(d, 11, 55) <= start <= close_t - timedelta(minutes=10)) or close_t <= at(d, *HANDOFF):
             print("Not the afternoon window (or early close) - exiting."); return
         day = Day(d, close_t, need_premarket=False)
