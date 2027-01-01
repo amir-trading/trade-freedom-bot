@@ -197,3 +197,11 @@ Could not read:
 - Glow Heart Necklace CJZBLXDZ00003-Love light blue: sku not found in product
 - Glow Heart Necklace CJZBLXDZ00003-Love blue: sku not found in product
 - Moon Hex Pendant CJLX103733911KP: Variant has been removed from shelves, vid: 1509431894847533057
+
+## 2027-01-01
+Brightside: daily check 2027-01-01 — no CJ price changes (65 options checked).
+
+Could not read:
+- Glow Heart Necklace CJZBLXDZ00003-Love light blue: sku not found in product
+- Glow Heart Necklace CJZBLXDZ00003-Love blue: sku not found in product
+- Moon Hex Pendant CJLX103733911KP: Variant has been removed from shelves, vid: 1509431894847533057
